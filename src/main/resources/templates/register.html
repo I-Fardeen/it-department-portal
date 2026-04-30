@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head-css}">
+    <style>
+        /* Form Layout & Spacing */
+        .registration-card { max-width: 750px; margin: auto; border-top: 5px solid #3498db; }
+        .form-section { 
+            background-color: #f8f9fa; 
+            padding: 25px; 
+            border-radius: 8px; 
+            margin-bottom: 25px; 
+            border: 1px solid #e9ecef;
+        }
+        .section-title { 
+            margin-top: 0; 
+            margin-bottom: 20px; 
+            color: #34495e; 
+            font-size: 1.1em; 
+            border-bottom: 2px solid #ecf0f1; 
+            padding-bottom: 10px;
+        }
+        
+        /* Input Styling */
+        .form-group { margin-bottom: 20px; }
+        label { display: block; margin-bottom: 8px; font-weight: 600; color: #2c3e50; font-size: 0.9em; }
+        input[type="text"], input[type="email"], input[type="tel"], select { 
+            width: 100%; 
+            padding: 12px 15px; 
+            box-sizing: border-box; 
+            border: 1px solid #ccd1d9; 
+            border-radius: 6px; 
+            font-size: 15px;
+            transition: all 0.3s ease;
+        }
+        
+        /* The glow effect when a user clicks a box */
+        input:focus, select:focus { 
+            outline: none; 
+            border-color: #3498db; 
+            box-shadow: 0 0 8px rgba(52, 152, 219, 0.3); 
+        }
+
+        /* Error and Success states */
+        .error-text { color: #e74c3c; font-size: 13px; margin-top: 6px; font-weight: bold; display: block; }
+        .alert-success { background-color: #d4edda; color: #155724; padding: 15px; border-left: 5px solid #28a745; border-radius: 4px; margin-bottom: 25px; font-weight: bold; text-align: center; }
+        
+        /* Flexbox for side-by-side inputs */
+        .row { display: flex; gap: 20px; flex-wrap: wrap; }
+        .col { flex: 1; min-width: 200px; }
+    </style>
+</head>
+<body>
+
+    <nav th:replace="~{fragments :: top-nav}"></nav>
+
+    <div class="content-container">
+        <div class="card registration-card">
+            
+            <div style="text-align: center; margin-bottom: 30px;">
+                <h2 style="margin-top: 0; color: #2c3e50; font-size: 2em;">Event Registration Form</h2>
+                <p style="color: #7f8c8d;">Please fill out your academic details to reserve your seat.</p>
+            </div>
+            
+            <div th:if="${param.success}" class="alert-success">
+                🎉 You have been registered successfully! We look forward to seeing you.
+            </div>
+
+            <form th:action="@{/register}" th:object="${studentRegistration}" method="POST">
+                
+                <!-- SECTION 1: Academic Details -->
+                <div class="form-section">
+                    <h3 class="section-title">Academic Information</h3>
+                    
+                    <div class="form-group">
+                        <label>College/University Name:</label>
+                        <input type="text" th:field="*{collegeName}" required placeholder="e.g., MJPRU" />
+                        <div th:if="${#fields.hasErrors('collegeName')}" th:errors="*{collegeName}" class="error-text">College Name Error</div>
+                    </div>
+
+                    <div class="row">
+                        <div class="form-group col">
+                            <label>Course:</label>
+                            <select id="courseSelect" onchange="handleSelectChange('courseSelect', 'course')" required>
+                                <option value="">Select Course...</option>
+                                <option value="B.Tech">B.Tech</option>
+                                <option value="BCA">BCA</option>
+                                <option value="MCA">MCA</option>
+                                <option value="MBA">MBA</option>
+                                <option value="Other">Other (Please specify)</option>
+                            </select>
+                            <input type="text" th:field="*{course}" style="display:none; margin-top: 10px;" placeholder="Type your course here" />
+                            <div th:if="${#fields.hasErrors('course')}" th:errors="*{course}" class="error-text"></div>
+                        </div>
+
+                        <div class="form-group col">
+                            <label>Branch:</label>
+                            <select id="branchSelect" onchange="handleSelectChange('branchSelect', 'branch')" required>
+                                <option value="">Select Branch...</option>
+                                <option value="Information Technology">Information Technology</option>
+                                <option value="Computer Science">Computer Science</option>
+                                <option value="Electronics">Electronics</option>
+                                <option value="Mechanical">Mechanical</option>
+                                <option value="Other">Other (Please specify)</option>
+                            </select>
+                            <input type="text" th:field="*{branch}" style="display:none; margin-top: 10px;" placeholder="Type your branch here" />
+                            <div th:if="${#fields.hasErrors('branch')}" th:errors="*{branch}" class="error-text"></div>
+                        </div>
+
+                        <div class="form-group col" style="min-width: 150px;">
+                            <label>Year:</label>
+                            <select th:field="*{academicYear}">
+                                <option value="">Select Year...</option>
+                                <option value="1st Year">1st Year</option>
+                                <option value="2nd Year">2nd Year</option>
+                                <option value="3rd Year">3rd Year</option>
+                                <option value="4th Year">4th Year</option>
+                                <option value="Postgraduate">Postgraduate</option>
+                            </select>
+                            <div th:if="${#fields.hasErrors('academicYear')}" th:errors="*{academicYear}" class="error-text"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECTION 2: Contact & Event Details -->
+                <div class="form-section">
+                    <h3 class="section-title">Contact & Event Selection</h3>
+                    
+                    <div class="row">
+                        <div class="form-group col">
+                            <label>Email Address:</label>
+                            <input type="email" th:field="*{email}" required placeholder="student@example.com" />
+                            <div th:if="${#fields.hasErrors('email')}" th:errors="*{email}" class="error-text">Email Error</div>
+                        </div>
+
+                        <div class="form-group col">
+                            <label>Phone Number:</label>
+                            <input type="tel" th:field="*{phoneNo}" required placeholder="10-digit number" />
+                            <div th:if="${#fields.hasErrors('phoneNo')}" th:errors="*{phoneNo}" class="error-text">Phone Number Error</div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Select Event to Attend:</label>
+                        <select th:field="*{selectedEvent}" required style="border: 2px solid #bdc3c7; background-color: #fff;">
+                            <option value="">Choose an event...</option>
+                            <option value="IT Department Annual Newsletter Launch">IT Department Annual Newsletter Launch</option>
+                            <option value="AI in Healthcare Symposium">AI in Healthcare Symposium</option>
+                            <option value="Others">Others</option>
+                        </select>
+                        <div th:if="${#fields.hasErrors('selectedEvent')}" th:errors="*{selectedEvent}" class="error-text">Selected Event Error</div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 30px;">
+                    <button type="submit" class="btn btn-primary" style="width: 100%; padding: 15px; font-size: 1.1em; font-weight: bold; border-radius: 6px; box-shadow: 0 4px 6px rgba(52, 152, 219, 0.2);">
+                        Register Now
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer th:replace="~{fragments :: footer}"></footer>
+
+    <script>
+        function handleSelectChange(selectId, inputId) {
+            const selectEl = document.getElementById(selectId);
+            const inputEl = document.getElementById(inputId);
+
+            if (selectEl.value === 'Other') {
+                inputEl.style.display = 'block';
+                inputEl.value = ''; 
+                inputEl.focus(); // Automatically place cursor in the new box
+            } else {
+                inputEl.style.display = 'none';
+                inputEl.value = selectEl.value; 
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", function() {
+            syncDropdown('courseSelect', 'course');
+            syncDropdown('branchSelect', 'branch');
+        });
+
+        function syncDropdown(selectId, inputId) {
+            const selectEl = document.getElementById(selectId);
+            const inputEl = document.getElementById(inputId);
+            const currentValue = inputEl.value;
+
+            if (currentValue) {
+                let optionExists = Array.from(selectEl.options).some(opt => opt.value === currentValue);
+
+                if (optionExists) {
+                    selectEl.value = currentValue;
+                } else {
+                    selectEl.value = 'Other';
+                    inputEl.style.display = 'block';
+                }
+            }
+        }
+    </script>
+</body>
+</html>
