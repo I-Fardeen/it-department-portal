@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head-css}"></head>
+<body>
+    
+    <nav th:replace="~{fragments :: top-nav}"></nav>
+        
+    <div class="content-container">
+        <h1 th:text="${courseName}">Course Catalog</h1>
+        
+        <div style="margin-bottom: 20px;">
+            <a th:href="@{/addCourse}" class="btn btn-success">+ Add New Course</a>
+        </div>
+        
+        <div th:if="${#lists.isEmpty(courses)}" class="card" style="background-color: #fcf3cf; border-color: #f1c40f; text-align: center;">
+            <h3 style="margin-top: 0; color: #d35400;">No Courses Found</h3>
+            <p>Your database is currently empty. Click the button above to add your first module!</p>
+        </div>
+
+        <div th:unless="${#lists.isEmpty(courses)}">
+            <div th:each="course : ${courses}" class="card">
+                <h2 style="margin-top: 0;" th:text="${course.moduleName}">Module Name</h2>
+                <p><strong>Key Topics:</strong> <span th:text="${course.keyTopic}">Topic details</span></p>
+                
+                <div style="display: flex; gap: 10px; margin-top: 15px;">
+                    <a th:href="@{/editCourse/{id}(id=${course.id})}" class="btn btn-warning">Edit</a>
+                    <form th:action="@{/deleteCourse/{id}(id=${course.id})}" method="POST">
+                        <button type="submit" class="btn btn-danger">Delete</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer th:replace="~{fragments :: footer}"></footer>
+
+</body>
+</html>

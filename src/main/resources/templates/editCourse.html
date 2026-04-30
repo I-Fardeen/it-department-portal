@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head-css}">
+    <style>
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        input[type="text"] { width: 100%; padding: 10px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px; }
+    </style>
+</head>
+<body>
+
+    <nav th:replace="~{fragments :: top-nav}"></nav>
+
+    <div class="content-container">
+        <div class="card" style="max-width: 500px; margin: auto; border-top: 4px solid #f39c12;">
+            <h2 style="margin-top: 0; color: #2c3e50;">Edit Module</h2>
+            
+            <form th:action="@{/editCourse/{id}(id=${courseToEdit.id})}" th:object="${courseToEdit}" method="POST">
+                
+                <div class="form-group">
+                    <label for="moduleName">Module Name:</label>
+                    <input type="text" id="moduleName" th:field="*{moduleName}" required />
+                </div>
+
+                <div class="form-group">
+                    <label for="keyTopic">Key Topics:</label>
+                    <input type="text" id="keyTopic" th:field="*{keyTopic}" required />
+                </div>
+
+                <div style="margin-top: 20px; display: flex; gap: 10px;">
+                    <button type="submit" class="btn btn-warning">Update Course</button>
+                    <a th:href="@{/courses}" class="btn" style="background-color: #95a5a6;">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer th:replace="~{fragments :: footer}"></footer>
+
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head-css}">
+    <style>
+        .admin-table { width: 100%; border-collapse: collapse; margin-top: 20px; font-size: 14px; }
+        .admin-table th, .admin-table td { padding: 12px 15px; text-align: left; border-bottom: 1px solid #ddd; }
+        .admin-table th { background-color: #2c3e50; color: white; position: sticky; top: 0; }
+        .admin-table tr:hover { background-color: #f1f2f6; }
+        .badge-event { background-color: #3498db; color: white; padding: 4px 8px; border-radius: 12px; font-size: 12px; white-space: nowrap; }
+    </style>
+</head>
+<body>
+
+    <nav th:replace="~{fragments :: top-nav}"></nav>
+
+    <div class="content-container" style="max-width: 1100px;">
+        <div class="card" style="border-top: 4px solid #8e44ad;">
+            
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <h2 style="margin-top: 0; color: #2c3e50;">Registration Dashboard</h2>
+                <span style="color: #7f8c8d; font-weight: bold;">
+                    Total Registered: <span th:text="${#lists.size(registrations)}">0</span>
+                </span>
+            </div>
+            
+            <div th:if="${#lists.isEmpty(registrations)}" style="text-align: center; padding: 40px; color: #7f8c8d;">
+                <h3>No registrations yet.</h3>
+                <p>Once students start filling out the form, their data will appear here.</p>
+            </div>
+
+            <div style="overflow-x: auto;">
+                <table class="admin-table" th:unless="${#lists.isEmpty(registrations)}">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>College</th>
+                            <th>Course Details</th>
+                            <th>Year</th>
+                            <th>Contact Info</th>
+                            <th>Registered Event</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="student : ${registrations}">
+                            <td th:text="${student.id}" style="font-weight: bold; color: #7f8c8d;">1</td>
+                            <td th:text="${student.collegeName}">College Name</td>
+                            
+                            <td th:text="${student.course} + ' - ' + ${student.branch}">B.Tech - IT</td>
+                            
+                            <td th:text="${student.academicYear}">1st Year</td>
+                            
+                            <td>
+                                <div th:text="${student.email}">email@example.com</div>
+                                <div th:text="${student.phoneNo}" style="color: #7f8c8d; font-size: 12px;">+91 0000000000</div>
+                            </td>
+                            
+                            <td>
+                                <span class="badge-event" th:text="${student.selectedEvent}">Event Name</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+    <footer th:replace="~{fragments :: footer}"></footer>
+
+</body>
+</html>

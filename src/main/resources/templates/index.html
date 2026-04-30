@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head-css}"></head>
+<body>
+
+    <nav th:replace="~{fragments :: top-nav}"></nav>
+    
+    <div class="content-container card" style="text-align: center; margin-top: 50px;">
+        <h1 th:text="${welcomeMessage}">Welcome to the IT Department Portal</h1>
+        <p>Manage curriculum, student achievements, and academic resources all in one place.</p>
+        
+        <div style="margin-top: 30px;">
+            <a th:href="@{/courses}" class="btn btn-primary" style="margin-right: 15px;">Go to Course Catalog</a>
+            <a th:href="@{/addCourse}" class="btn btn-success">Add a New Course</a>
+        </div>
+    </div>
+
+    <footer th:replace="~{fragments :: footer}"></footer>
+
+</body>
+</html>

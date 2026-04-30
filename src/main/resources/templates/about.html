@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head-css}"></head>
+<body>
+    <nav th:replace="~{fragments :: top-nav}"></nav>
+
+    <div class="content-container" style="max-width: 800px; margin: auto;">
+        <h1 th:text="'About the ' + ${departmentName}">About the Department</h1>
+        
+    <p>We are dedicated to advancing academic research and providing practical programming curriculum. Our faculty is currently focused on the following key areas:</p>
+    
+    <ul>
+        <li th:each="area : ${researchAreas}">
+            <span class="highlight" th:text="${area}">Sample Research Area</span>
+        </li>
+    </ul>
+    
+    <br>
+    <a th:href="@{/}">← Back to Home</a>
+    <footer th:replace="~{fragments :: footer}"></footer>
+
+</body>
+</html>
