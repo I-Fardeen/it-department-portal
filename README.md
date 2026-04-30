@@ -1,2 +1,2 @@
-# it-department-portal
+# IT-department-portal
 Portal for IT Department
